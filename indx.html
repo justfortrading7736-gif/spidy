@@ -1,0 +1,1256 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spider-Man | The Rehman's ProJect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --spidey-red: #e23636;
+      --spidey-blue: #2c3e8f;
+      --spidey-dark-red: #b71c1c;
+      --spidey-dark-blue: #1a237e;
+      --spidey-black: #0a0a0a;
+      --spidey-gold: #ffd600;
+      --web-color: rgba(255, 255, 255, 0.15);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--spidey-black);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 2px;
+    }
+    /* ===== ANIMATED WEB BACKGROUND ===== */
+    .web-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .web-line {
+      position: absolute;
+      background: var(--web-color);
+      transform-origin: top center;
+    }
+    .web-line:nth-child(1) { width: 1px; height: 120%; top: -10%; left: 10%; transform: rotate(15deg); }
+    .web-line:nth-child(2) { width: 1px; height: 130%; top: -15%; left: 25%; transform: rotate(-10deg); }
+    .web-line:nth-child(3) { width: 1px; height: 110%; top: -5%; left: 40%; transform: rotate(8deg); }
+    .web-line:nth-child(4) { width: 1px; height: 125%; top: -12%; left: 55%; transform: rotate(-12deg); }
+    .web-line:nth-child(5) { width: 1px; height: 115%; top: -8%; left: 70%; transform: rotate(20deg); }
+    .web-line:nth-child(6) { width: 1px; height: 140%; top: -20%; left: 85%; transform: rotate(-5deg); }
+    .web-line:nth-child(7) { width: 1px; height: 100%; top: 0; left: 50%; transform: rotate(0deg); }
+    .web-line:nth-child(8) { height: 1px; width: 120%; left: -10%; top: 20%; transform: rotate(5deg); }
+    .web-line:nth-child(9) { height: 1px; width: 110%; left: -5%; top: 45%; transform: rotate(-3deg); }
+    .web-line:nth-child(10) { height: 1px; width: 130%; left: -15%; top: 70%; transform: rotate(2deg); }
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--spidey-red);
+    }
+    .logo {
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      color: var(--spidey-red);
+      text-shadow: 2px 2px 0 var(--spidey-dark-blue);
+      animation: logoGlow 2s ease-in-out infinite alternate;
+    }
+    @keyframes logoGlow {
+      from { text-shadow: 2px 2px 0 var(--spidey-dark-blue), 0 0 10px rgba(226, 54, 54, 0.3); }
+      to { text-shadow: 2px 2px 0 var(--spidey-dark-blue), 0 0 30px rgba(226, 54, 54, 0.8); }
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--spidey-red);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--spidey-red);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: 
+        radial-gradient(ellipse at 30% 50%, rgba(226, 54, 54, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(44, 62, 143, 0.15) 0%, transparent 60%),
+        var(--spidey-black);
+    }
+    .hero-content {
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+    }
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: var(--spidey-gold);
+      font-family: 'Bangers', cursive;
+      letter-spacing: 5px;
+      animation: fadeSlideDown 1s ease 0.3s both;
+    }
+    .hero-title {
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 1;
+      margin: 10px 0 20px;
+      background: linear-gradient(135deg, var(--spidey-red) 0%, #ff6b6b 50%, var(--spidey-red) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeSlideUp 1s ease 0.5s both, gradientShift 3s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-tagline {
+      font-size: 1.5rem;
+      color: #aaa;
+      margin-bottom: 40px;
+      animation: fadeSlideUp 1s ease 0.7s both;
+    }
+    .hero-btn {
+      display: inline-block;
+      padding: 15px 50px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--spidey-red), var(--spidey-dark-red));
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideUp 1s ease 0.9s both;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hero-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(226, 54, 54, 0.5);
+    }
+    .hero-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      animation: btnShine 3s ease infinite;
+    }
+    @keyframes btnShine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* ===== SPIDER SYMBOL (CSS Art) ===== */
+    .spider-symbol {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      opacity: 0.07;
+      animation: spiderFloat 6s ease-in-out infinite;
+    }
+    .spider-symbol.left {
+      left: 5%;
+      top: 20%;
+    }
+    .spider-symbol.right {
+      right: 5%;
+      bottom: 15%;
+      animation-delay: -3s;
+    }
+    @keyframes spiderFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(5deg); }
+    }
+    /* CSS Spider */
+    .spider-body {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .spider-body .torso {
+      width: 40px;
+      height: 60px;
+      background: var(--spidey-red);
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      margin: 0 auto;
+    }
+    .spider-body .head {
+      width: 30px;
+      height: 30px;
+      background: var(--spidey-red);
+      border-radius: 50%;
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .spider-body .head .eye {
+      width: 10px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      top: 8px;
+    }
+    .spider-body .head .eye.left-eye { left: 3px; transform: rotate(-10deg); }
+    .spider-body .head .eye.right-eye { right: 3px; transform: rotate(10deg); }
+    .spider-leg {
+      position: absolute;
+      width: 80px;
+      height: 3px;
+      background: var(--spidey-red);
+      top: 50%;
+      border-radius: 3px;
+    }
+    .spider-leg.l1 { right: 100%; top: 20%; transform: rotate(-30deg); transform-origin: right; }
+    .spider-leg.l2 { right: 100%; top: 40%; transform: rotate(-10deg); transform-origin: right; }
+    .spider-leg.l3 { right: 100%; top: 60%; transform: rotate(10deg); transform-origin: right; }
+    .spider-leg.l4 { right: 100%; top: 80%; transform: rotate(30deg); transform-origin: right; }
+    .spider-leg.r1 { left: 100%; top: 20%; transform: rotate(30deg); transform-origin: left; }
+    .spider-leg.r2 { left: 100%; top: 40%; transform: rotate(10deg); transform-origin: left; }
+    .spider-leg.r3 { left: 100%; top: 60%; transform: rotate(-10deg); transform-origin: left; }
+    .spider-leg.r4 { left: 100%; top: 80%; transform: rotate(-30deg); transform-origin: left; }
+    /* ===== ANIMATED WEB SHOOTER from corner ===== */
+    .web-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 400px;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .web-strand {
+      position: absolute;
+      top: 0; right: 0;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      transform-origin: top right;
+      animation: webShoot 2s ease-out both;
+    }
+    .web-strand:nth-child(1) { height: 500px; transform: rotate(10deg); animation-delay: 0.1s; }
+    .web-strand:nth-child(2) { height: 450px; transform: rotate(20deg); animation-delay: 0.2s; }
+    .web-strand:nth-child(3) { height: 480px; transform: rotate(30deg); animation-delay: 0.3s; }
+    .web-strand:nth-child(4) { height: 520px; transform: rotate(40deg); animation-delay: 0.4s; }
+    .web-strand:nth-child(5) { height: 460px; transform: rotate(50deg); animation-delay: 0.5s; }
+    .web-strand:nth-child(6) { height: 490px; transform: rotate(60deg); animation-delay: 0.6s; }
+    .web-strand:nth-child(7) { height: 510px; transform: rotate(70deg); animation-delay: 0.7s; }
+    .web-strand:nth-child(8) { height: 470px; transform: rotate(80deg); animation-delay: 0.8s; }
+    @keyframes webShoot {
+      from { height: 0; opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* ===== SPIDEY MASK (Pure CSS) ===== */
+    .spidey-mask {
+      width: 200px;
+      height: 240px;
+      margin: 0 auto 30px;
+      position: relative;
+      animation: maskFloat 4s ease-in-out infinite, fadeSlideUp 1s ease 0.2s both;
+    }
+    .mask-face {
+      width: 200px;
+      height: 240px;
+      background: var(--spidey-red);
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        0 0 60px rgba(226, 54, 54, 0.4),
+        inset 0 0 30px rgba(0, 0, 0, 0.3);
+    }
+    /* Web pattern on mask */
+    .mask-face::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: 
+        repeating-conic-gradient(from 0deg at 50% 10%, transparent 0deg, transparent 14deg, rgba(0,0,0,0.15) 14deg, rgba(0,0,0,0.15) 15deg, transparent 15deg, transparent 29deg);
+    }
+    /* Horizontal web lines on mask */
+    .mask-web-line {
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.15);
+      left: 0;
+    }
+    .mask-web-line:nth-child(1) { top: 20%; }
+    .mask-web-line:nth-child(2) { top: 35%; }
+    .mask-web-line:nth-child(3) { top: 50%; border-radius: 0 0 50% 50%; height: 1px; }
+    .mask-web-line:nth-child(4) { top: 65%; }
+    .mask-web-line:nth-child(5) { top: 80%; }
+    .mask-eye {
+      position: absolute;
+      width: 55px;
+      height: 45px;
+      background: #fff;
+      top: 35%;
+      border: 3px solid #111;
+      clip-path: polygon(50% 0%, 100% 35%, 95% 100%, 5% 100%, 0% 35%);
+      animation: eyeBlink 4s ease infinite;
+    }
+    .mask-eye.left { left: 22%; transform: rotate(-5deg); }
+    .mask-eye.right { right: 22%; transform: rotate(5deg); }
+    @keyframes eyeBlink {
+      0%, 45%, 55%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.1); }
+    }
+    .mask-eye.left { animation: eyeBlink 4s ease infinite; }
+    .mask-eye.right { animation: eyeBlink 4s ease 0.05s infinite; }
+    @keyframes maskFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+    /* ===== SECTION STYLES ===== */
+    section {
+      position: relative;
+      z-index: 10;
+      padding: 100px 40px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      color: var(--spidey-red);
+      text-shadow: 3px 3px 0 var(--spidey-dark-blue);
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #888;
+      font-size: 1.1rem;
+      margin-bottom: 60px;
+    }
+    /* ===== ABILITIES SECTION ===== */
+    .abilities {
+      background: 
+        radial-gradient(ellipse at center, rgba(44, 62, 143, 0.08) 0%, transparent 70%);
+    }
+    .abilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .ability-card {
+      background: linear-gradient(145deg, rgba(226, 54, 54, 0.05), rgba(44, 62, 143, 0.1));
+      border: 1px solid rgba(226, 54, 54, 0.2);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: cardAppear 0.6s ease forwards;
+    }
+    .ability-card:nth-child(1) { animation-delay: 0.1s; }
+    .ability-card:nth-child(2) { animation-delay: 0.2s; }
+    .ability-card:nth-child(3) { animation-delay: 0.3s; }
+    .ability-card:nth-child(4) { animation-delay: 0.4s; }
+    .ability-card:nth-child(5) { animation-delay: 0.5s; }
+    .ability-card:nth-child(6) { animation-delay: 0.6s; }
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ability-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(226, 54, 54, 0.1) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .ability-card:hover::before {
+      opacity: 1;
+    }
+    .ability-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(226, 54, 54, 0.2);
+      border-color: var(--spidey-red);
+    }
+    .ability-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .ability-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: var(--spidey-red);
+    }
+    .ability-card p {
+      color: #999;
+      line-height: 1.6;
+    }
+    /* ===== SPIDER-VERSE CHARACTERS ===== */
+    .characters {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(226, 54, 54, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(44, 62, 143, 0.06) 0%, transparent 50%);
+    }
+    .characters-row {
+      display: flex;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .char-card {
+      flex: 1;
+      min-width: 250px;
+      max-width: 350px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.5s;
+    }
+    .char-card:hover {
+      transform: scale(1.05);
+    }
+    .char-visual {
+      height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+    .char-card:nth-child(1) .char-visual {
+      background: linear-gradient(180deg, var(--spidey-red) 0%, var(--spidey-dark-red) 50%, var(--spidey-blue) 50%, var(--spidey-dark-blue) 100%);
+    }
+    .char-card:nth-child(2) .char-visual {
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 50%, #1a1a2e 100%);
+    }
+    .char-card:nth-child(3) .char-visual {
+      background: linear-gradient(180deg, #fff 0%, #f0f0f0 50%, #ff69b4 50%, #ff1493 100%);
+    }
+    /* Animated web overlay */
+    .char-visual::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: 
+        repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(0,0,0,0.05) 20px, rgba(0,0,0,0.05) 21px),
+        repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,0,0,0.05) 20px, rgba(0,0,0,0.05) 21px);
+      opacity: 0.5;
+    }
+    .char-mask {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 140px;
+      border-radius: 50% 50% 45% 45%;
+      z-index: 2;
+    }
+    .char-card:nth-child(1) .char-mask { background: var(--spidey-red); }
+    .char-card:nth-child(2) .char-mask { background: #0a0a0a; }
+    .char-card:nth-child(3) .char-mask { background: #fff; }
+    .char-mask-eye {
+      position: absolute;
+      width: 32px;
+      height: 25px;
+      background: #fff;
+      top: 38%;
+      border: 2px solid #111;
+      clip-path: polygon(50% 0%, 100% 35%, 95% 100%, 5% 100%, 0% 35%);
+    }
+    .char-card:nth-child(2) .char-mask-eye { background: #fff; }
+    .char-card:nth-child(3) .char-mask-eye { background: #333; border-color: #333; }
+    .char-mask-eye.l { left: 18%; transform: rotate(-5deg); }
+    .char-mask-eye.r { right: 18%; transform: rotate(5deg); }
+    .char-card:hover .char-mask-eye {
+      animation: eyeSquint 0.3s ease forwards;
+    }
+    @keyframes eyeSquint {
+      to { transform: scaleY(0.7); }
+    }
+    .char-info {
+      padding: 25px;
+      background: rgba(15, 15, 15, 0.95);
+      border-top: 3px solid var(--spidey-red);
+    }
+    .char-info h3 {
+      font-size: 1.5rem;
+      color: var(--spidey-red);
+      margin-bottom: 5px;
+    }
+    .char-info .char-name {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .char-info p {
+      color: #999;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    /* ===== STATS SECTION ===== */
+    .stats {
+      background: linear-gradient(180deg, rgba(226, 54, 54, 0.03) 0%, rgba(44, 62, 143, 0.03) 100%);
+    }
+    .stats-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .stat-row {
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+    .stat-row:nth-child(1) { animation-delay: 0.1s; }
+    .stat-row:nth-child(2) { animation-delay: 0.2s; }
+    .stat-row:nth-child(3) { animation-delay: 0.3s; }
+    .stat-row:nth-child(4) { animation-delay: 0.4s; }
+    .stat-row:nth-child(5) { animation-delay: 0.5s; }
+    .stat-row:nth-child(6) { animation-delay: 0.6s; }
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+    .stat-bar {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .stat-fill {
+      height: 100%;
+      border-radius: 10px;
+      position: relative;
+      animation: fillBar 2s ease forwards;
+      width: 0;
+    }
+    @keyframes fillBar {
+      to { width: var(--fill); }
+    }
+    .stat-fill::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 2s ease infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .stat-row:nth-child(1) .stat-fill { --fill: 90%; background: linear-gradient(90deg, var(--spidey-red), #ff6b6b); }
+    .stat-row:nth-child(2) .stat-fill { --fill: 95%; background: linear-gradient(90deg, var(--spidey-blue), #5c6bc0); }
+    .stat-row:nth-child(3) .stat-fill { --fill: 85%; background: linear-gradient(90deg, var(--spidey-red), var(--spidey-blue)); }
+    .stat-row:nth-child(4) .stat-fill { --fill: 75%; background: linear-gradient(90deg, var(--spidey-gold), #ffab00); }
+    .stat-row:nth-child(5) .stat-fill { --fill: 88%; background: linear-gradient(90deg, var(--spidey-red), #ff6b6b); }
+    .stat-row:nth-child(6) .stat-fill { --fill: 100%; background: linear-gradient(90deg, var(--spidey-red), var(--spidey-gold)); }
+    /* ===== QUOTE SECTION ===== */
+    .quote-section {
+      text-align: center;
+      padding: 120px 40px;
+      position: relative;
+      z-index: 10;
+    }
+    .quote-mark {
+      font-size: 8rem;
+      color: var(--spidey-red);
+      opacity: 0.2;
+      line-height: 0.5;
+      font-family: Georgia, serif;
+    }
+    .quote-text {
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      font-family: 'Bangers', cursive;
+      letter-spacing: 3px;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.4;
+      background: linear-gradient(135deg, #fff 0%, var(--spidey-red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: quoteGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes quoteGlow {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.3); }
+    }
+    .quote-author {
+      color: #666;
+      font-size: 1.1rem;
+      margin-top: 20px;
+    }
+    /* ===== WEB SWINGING ANIMATION ===== */
+    .swing-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .swinging-spidey {
+      position: absolute;
+      top: -10px;
+      right: 20%;
+      width: 4px;
+      height: 0;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0.05));
+      animation: webDrop 3s ease 1.5s forwards;
+    }
+    .swinging-spidey::after {
+      content: '🕷️';
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      animation: spiderDangle 2s ease-in-out 4.5s infinite;
+    }
+    @keyframes webDrop {
+      to { height: 150px; }
+    }
+    @keyframes spiderDangle {
+      0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+      50% { transform: translateX(-50%) rotate(5deg); }
+    }
+    /* ===== TIMELINE SECTION ===== */
+    .timeline {
+      padding: 100px 40px;
+    }
+    .timeline-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--spidey-red), var(--spidey-blue), var(--spidey-red));
+    }
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 60px;
+      position: relative;
+      opacity: 0;
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+    .timeline-item:nth-child(odd) {
+      flex-direction: row;
+      text-align: right;
+    }
+    .timeline-item:nth-child(even) {
+      flex-direction: row-reverse;
+      text-align: left;
+    }
+    .timeline-content {
+      flex: 1;
+      padding: 25px;
+      background: rgba(226, 54, 54, 0.05);
+      border: 1px solid rgba(226, 54, 54, 0.15);
+      border-radius: 15px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .timeline-content:hover {
+      border-color: var(--spidey-red);
+      box-shadow: 0 0 30px rgba(226, 54, 54, 0.1);
+    }
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      background: var(--spidey-red);
+      border-radius: 50%;
+      margin: 0 20px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 15px rgba(226, 54, 54, 0.5);
+      animation: dotPulse 2s ease infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(226, 54, 54, 0.5); }
+      50% { box-shadow: 0 0 25px rgba(226, 54, 54, 0.8); }
+    }
+    .timeline-spacer {
+      flex: 1;
+    }
+    .timeline-year {
+      font-family: 'Bangers', cursive;
+      font-size: 1.8rem;
+      color: var(--spidey-gold);
+    }
+    .timeline-content h3 {
+      color: var(--spidey-red);
+      font-size: 1.3rem;
+      margin: 5px 0;
+    }
+    .timeline-content p {
+      color: #999;
+      font-size: 0.9rem;
+    }
+    /* ===== COMIC BURST DECORATIONS ===== */
+    .comic-burst {
+      position: absolute;
+      font-family: 'Bangers', cursive;
+      background: var(--spidey-gold);
+      color: var(--spidey-black);
+      padding: 15px 25px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      z-index: 20;
+      animation: burstPop 0.5s ease both;
+      box-shadow: 3px 3px 0 #000;
+    }
+    .burst-1 {
+      top: 15%;
+      left: 8%;
+      transform: rotate(-15deg);
+      animation-delay: 2s;
+    }
+    .burst-2 {
+      top: 60%;
+      right: 5%;
+      transform: rotate(10deg);
+      animation-delay: 3s;
+    }
+    @keyframes burstPop {
+      0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+      60% { transform: scale(1.3) rotate(-15deg); }
+      100% { transform: scale(1) rotate(-15deg); opacity: 1; }
+    }
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px 40px;
+      border-top: 2px solid rgba(226, 54, 54, 0.2);
+      background: rgba(10, 10, 10, 0.9);
+    }
+    .footer-logo {
+      font-family: 'Bangers', cursive;
+      font-size: 2.5rem;
+      color: var(--spidey-red);
+      margin-bottom: 15px;
+    }
+    .footer-text {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .footer-links {
+      margin: 20px 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: #888;
+      text-decoration: none;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover {
+      color: var(--spidey-red);
+    }
+    /* ===== FLOATING PARTICLES ===== */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--spidey-red);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: particleFloat 8s ease-in-out infinite;
+    }
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; top: 100%; }
+    .particle:nth-child(2) { left: 30%; animation-delay: 1s; top: 100%; background: var(--spidey-blue); }
+    .particle:nth-child(3) { left: 50%; animation-delay: 2s; top: 100%; }
+    .particle:nth-child(4) { left: 70%; animation-delay: 3s; top: 100%; background: var(--spidey-blue); }
+    .particle:nth-child(5) { left: 90%; animation-delay: 4s; top: 100%; }
+    .particle:nth-child(6) { left: 20%; animation-delay: 5s; top: 100%; width: 3px; height: 3px; }
+    .particle:nth-child(7) { left: 60%; animation-delay: 6s; top: 100%; background: var(--spidey-gold); width: 5px; height: 5px; }
+    .particle:nth-child(8) { left: 80%; animation-delay: 7s; top: 100%; width: 3px; height: 3px; }
+    @keyframes particleFloat {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(720deg); opacity: 0; }
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 20px;
+      }
+      .nav-links {
+        gap: 15px;
+      }
+      .nav-links a {
+        font-size: 1rem;
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      section {
+        padding: 60px 20px;
+      }
+      .section-title {
+        font-size: 2.5rem;
+      }
+      .spidey-mask {
+        width: 140px;
+        height: 170px;
+      }
+      .mask-eye {
+        width: 40px;
+        height: 32px;
+      }
+      .timeline-item {
+        flex-direction: column !important;
+        text-align: center !important;
+      }
+      .timeline-spacer { display: none; }
+      .timeline-container::before { left: 20px; }
+      .timeline-dot { margin: 10px 0; }
+      .comic-burst { display: none; }
+    }
+    
+    .ha{
+
+               margin: auto;
+       width: 30%;
+padding-bottom: 10px;
+color:  #DA5047;
+  text-decoration-line: var(--spidey-black);
+
+    }
+
+    .self{
+      padding: 20px;
+    }
+     .rehmannnn{
+                 width: 40%;
+                 margin: auto;
+     }
+     .hg{
+          color:#DA5047 ;
+          
+          
+     }
+     .hg{
+      text-decoration: underline;
+       text-decoration-color: #7a7575;
+     }
+  </style>
+</head>
+<body>
+   
+  <!-- Floating Particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <!-- Web Background -->
+  <div class="web-bg">
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+  </div>
+  <!-- Swinging Spider -->
+  <div class="swing-container">
+    <div class="swinging-spidey"></div>
+  </div>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">🕸️ SPIDER-MAN</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#abilities">Abilities</a></li>
+      <li><a href="#verse">Spider-Verse</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+    </ul>
+  </nav>
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- Comic Bursts -->
+    <div class="comic-burst burst-1">THWIP!</div>
+    <div class="comic-burst burst-2">POW!</div>
+    <!-- Web Corner -->
+    <div class="web-corner">
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+      <div class="web-strand"></div>
+    </div>
+    <!-- Spider Symbols -->
+    <div class="spider-symbol left">
+      <div class="spider-body">
+        <div class="torso">
+          <div class="head">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+          </div>
+          <div class="spider-leg l1"></div>
+          <div class="spider-leg l2"></div>
+          <div class="spider-leg l3"></div>
+          <div class="spider-leg l4"></div>
+          <div class="spider-leg r1"></div>
+          <div class="spider-leg r2"></div>
+          <div class="spider-leg r3"></div>
+          <div class="spider-leg r4"></div>
+        </div>
+      </div>
+    </div>
+    <div class="spider-symbol right">
+      <div class="spider-body">
+        <div class="torso">
+          <div class="head">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+          </div>
+          <div class="spider-leg l1"></div>
+          <div class="spider-leg l2"></div>
+          <div class="spider-leg l3"></div>
+          <div class="spider-leg l4"></div>
+          <div class="spider-leg r1"></div>
+          <div class="spider-leg r2"></div>
+          <div class="spider-leg r3"></div>
+          <div class="spider-leg r4"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <!-- CSS Spider-Man Mask -->
+      <div class="spidey-mask">
+        <div class="mask-face">
+          <div class="mask-web-line"></div>
+          <div class="mask-web-line"></div>
+          <div class="mask-web-line"></div>
+          <div class="mask-web-line"></div>
+          <div class="mask-web-line"></div>
+          <div class="mask-eye left"></div>
+          <div class="mask-eye right"></div>
+        </div>
+      </div>
+      <p class="hero-subtitle">YOUR FRIENDLY NEIGHBORHOOD</p>
+      <p class="self">MYSELF: <em class="hg">AbdulRehman</em> 🎨💻 </p> 
+       
+   
+
+<div> <p class="rehmannnn"> <em> I'm a website designer and web developer who loves creating 
+clean, modern websites. Let's make it happen for you!</em></p></div>
+      <h1 class="hero-title">SPIDER-MAN</h1>
+      <p class="hero-tagline">With great power comes great responsibility.</p>
+      <a href="#abilities" class="hero-btn">EXPLORE THE WEB</a>
+    </div>
+  </section>
+  <!-- Abilities Section -->
+  <section class="abilities" id="abilities">
+    <h2 class="section-title">SPIDER ABILITIES</h2>
+    <p class="section-subtitle">Bitten by a radioactive spider, Peter Parker gained incredible powers</p>
+    <div class="abilities-grid">
+      <div class="ability-card">
+        <span class="ability-icon">🕸️</span>
+        <h3>Web-Slinging</h3>
+        <p>Shoots incredibly strong webs from custom web-shooters, enabling rapid city traversal and enemy capture.</p>
+      </div>
+      <div class="ability-card">
+        <span class="ability-icon">⚡</span>
+        <h3>Spider-Sense</h3>
+        <p>A precognitive danger sense that warns of incoming threats before they happen, giving lightning-fast reaction time.</p>
+      </div>
+      <div class="ability-card">
+        <span class="ability-icon">💪</span>
+        <h3>Super Strength</h3>
+        <p>Can lift approximately 10 tons, allowing incredible feats of strength far beyond normal human capability.</p>
+      </div>
+      <div class="ability-card">
+        <span class="ability-icon">🧗</span>
+        <h3>Wall-Crawling</h3>
+        <p>Ability to cling to and climb any surface using molecular bonding through fingertips and feet.</p>
+      </div>
+      <div class="ability-card">
+        <span class="ability-icon">🤸</span>
+        <h3>Agility</h3>
+        <p>Superhuman agility and reflexes, capable of acrobatic feats that would be impossible for any gymnast.</p>
+      </div>
+      <div class="ability-card">
+        <span class="ability-icon">🧬</span>
+        <h3>Healing Factor</h3>
+        <p>Accelerated healing allows recovery from injuries much faster than a normal human, though not instantaneous.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Spider-Verse Characters -->
+  <section class="characters" id="verse">
+    <h2 class="section-title">THE SPIDER-VERSE</h2>
+    <p class="section-subtitle">Every universe has a Spider-Person. Meet some of them.</p>
+    <div class="characters-row">
+      <div class="char-card">
+        <div class="char-visual">
+          <div class="char-mask">
+            <div class="char-mask-eye l"></div>
+            <div class="char-mask-eye r"></div>
+          </div>
+        </div>
+        <div class="char-info">
+          <h3>Peter Parker</h3>
+          <div class="char-name">Earth-616 | The Original</div>
+          <p>The original Spider-Man. A brilliant scientist bitten by a radioactive spider, balancing heroism with everyday life.</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-visual">
+          <div class="char-mask">
+            <div class="char-mask-eye l"></div>
+            <div class="char-mask-eye r"></div>
+          </div>
+        </div>
+        <div class="char-info">
+          <h3>Miles Morales</h3>
+          <div class="char-name">Earth-1610 | The New Generation</div>
+          <p>A Brooklyn teen with unique venom blast and invisibility powers, carrying the Spider-Man legacy into a new era.</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-visual">
+          <div class="char-mask">
+            <div class="char-mask-eye l"></div>
+            <div class="char-mask-eye r"></div>
+          </div>
+        </div>
+        <div class="char-info">
+          <h3>Gwen Stacy</h3>
+          <div class="char-name">Earth-65 | Spider-Woman</div>
+          <p>In her universe, Gwen was bitten by the spider instead. A drummer by day, web-slinging hero by night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Stats Section -->
+  <section class="stats" id="stats">
+    <h2 class="section-title">POWER STATS</h2>
+    <p class="section-subtitle">How Spider-Man measures up against other heroes</p>
+    <div class="stats-container">
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>Strength</span>
+          <span>90/100</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-fill"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>Agility</span>
+          <span>95/100</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-fill"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>Intelligence</span>
+          <span>85/100</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-fill"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>Durability</span>
+          <span>75/100</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-fill"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>Speed</span>
+          <span>88/100</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-fill"></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label">
+          <span>Responsibility</span>
+          <span>100/100</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Quote Section -->
+  <div class="quote-section">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">With Great Power Comes Great Responsibility</p>
+    <p class="quote-author">— Uncle Ben</p>
+  </div>
+  <!-- Timeline Section -->
+  <section class="timeline" id="timeline">
+    <h2 class="section-title">SPIDER HISTORY</h2>
+    <p class="section-subtitle">Key moments in Spider-Man's legendary journey</p>
+    <div class="timeline-container">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">1962</div>
+          <h3>Amazing Fantasy #15</h3>
+          <p>Spider-Man makes his first appearance in Marvel Comics, created by Stan Lee and Steve Ditko.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2002</div>
+          <h3>First Feature Film</h3>
+          <p>Sam Raimi's Spider-Man starring Tobey Maguire becomes a box office sensation and cultural phenomenon.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2016</div>
+          <h3>MCU Debut</h3>
+          <p>Tom Holland's Spider-Man swings into the MCU in Captain America: Civil War, beginning a new beloved era.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2018</div>
+          <h3>Into the Spider-Verse</h3>
+          <p>The groundbreaking animated film introduces Miles Morales and wins the Academy Award for Best Animated Feature.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-spacer"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">🕸️ SPIDER-MAN</div>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#abilities">Abilities</a>
+      <a href="#verse">Spider-Verse</a>
+      <a href="#stats">Stats</a>
+      <a href="#timeline">Timeline</a>
+    </div>
+    <p class="footer-text">
+      A tribute to Marvel's most beloved superhero.<br>
+      Made with 🕷️ and pure CSS animations.<br>
+      &copy; 2024 Spider-Fan Project. All characters belong to Marvel Comics.
+    </p>
+  </footer>
+</body>
+</html>
